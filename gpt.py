@@ -296,12 +296,12 @@ def create_causal_mask(size):
     
 if __name__ == "__main__":
 
-    d_model = 512
-    vocab_size = 32000
-    heads = 8
+    d_model = config.modelconfig["d_model"]
+    vocab_size = config.modelconfig["vocab_size"]
+    heads = config.modelconfig["heads"]
     batch_size = 2
-    seq_len = 32
-    d_k = 64
+    seq_len = config.modelconfig["seq_len"]
+    d_k = seq_len * batch_size
     epochs = 300
     use_cache = False
 
@@ -317,8 +317,11 @@ if __name__ == "__main__":
         )
     targets = targets.reshape(-1)
 
+    print("targets and x initialised - model being instantiated")
+
     tran = build_transformer(vocab_size,seq_len)
     tran.eval()
+    print("model made")
     mask = create_causal_mask(seq_len)
     total_loss = 0
     
@@ -326,10 +329,10 @@ if __name__ == "__main__":
             tran.parameters(),
             1e-3
         )
+    print("optimizer made")
     criterion = nn.CrossEntropyLoss()
-    print(int(0.1))
+    tran.train()
     for i in range(epochs):
-        tran.train()
         optimizer.zero_grad()
         y = tran(x,mask, use_cache)
         if use_cache:
@@ -340,11 +343,16 @@ if __name__ == "__main__":
             -1,
             logits.size(-1)
         )
+
+        print("forward pass done")
+
         loss = criterion(logits,targets)
         loss.backward()
 
+        print("Loss computed")
+
         optimizer.step()
         total_loss = loss.item()
-        if (i%10 == 0):
+        if (i%1 == 0):
             print(f"Epoch: {i}  //  Loss: {total_loss}")
 

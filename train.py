@@ -22,7 +22,7 @@ BATCH_SIZE = config.batch_size
 GRAD_ACCUM_STEPS = config.grad_accum
 
 MAX_EPOCHS = config.epochs
-STRIDE = 128
+STRIDE = SEQ_LEN
 
 BASE_LR = 1.5e-3
 

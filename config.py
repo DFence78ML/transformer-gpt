@@ -2,12 +2,12 @@
 #MODEL
 modelconfig = {
     "vocab_size" : 32000,
-    "d_model" : 512,
-    "layers" : 6,
-    "heads" : 8,
-    "d_ff" : 2048,
+    "d_model" : 2048,
+    "layers" : 14,
+    "heads" : 16,
+    "d_ff" : 8192,
     "dropout" : 0.1,
-    "seq_len" : 128
+    "seq_len" : 512
 }
 
 
