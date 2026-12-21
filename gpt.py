@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn
 import config
+from torch.utils.checkpoint import checkpoint
 
 
 #
@@ -228,7 +229,15 @@ class Decoder(nn.Module):
                 )
                 new_key_values.append(present_kv)
             else:
-                x = layer(x, mask)
+                if self.training and torch.is_grad_enabled():
+                    x = checkpoint(
+                        layer,
+                        x,
+                        mask,
+                        use_reentrant=False
+                    )
+                else:
+                    x = layer(x, mask)
 
         x = self.norm(x)
 
@@ -297,6 +306,7 @@ def create_causal_mask(size):
 if __name__ == "__main__":
 
     d_model = config.modelconfig["d_model"]
+    device = "cuda" if torch.cuda.is_available() else "cpu"
     vocab_size = config.modelconfig["vocab_size"]
     heads = config.modelconfig["heads"]
     batch_size = 2
@@ -309,20 +319,28 @@ if __name__ == "__main__":
         0,
         vocab_size,
         (batch_size,seq_len)
-    )
+    ).to(device=device)
     targets = torch.randint(
             0,
             vocab_size,
             (batch_size, seq_len)
-        )
+        ).to(device=device)
     targets = targets.reshape(-1)
 
     print("targets and x initialised - model being instantiated")
 
-    tran = build_transformer(vocab_size,seq_len)
+    tran = build_transformer(vocab_size,seq_len).to(device=device)
     tran.eval()
     print("model made")
-    mask = create_causal_mask(seq_len)
+    total = sum(p.numel() for p in tran.parameters())
+    trainable = sum(
+        p.numel() for p in tran.parameters()
+        if p.requires_grad
+    )
+
+    print(f"Total: {total:,}")
+    print(f"Trainable: {trainable:,}")
+    mask = create_causal_mask(seq_len).to(device=device)
     total_loss = 0
     
     optimizer = torch.optim.AdamW(
@@ -334,7 +352,7 @@ if __name__ == "__main__":
     tran.train()
     for i in range(epochs):
         optimizer.zero_grad()
-        y = tran(x,mask, use_cache)
+        y = tran(x,mask, use_cache).to(device=device)
         if use_cache:
             logits, present_key_values = y
         else:

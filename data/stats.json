@@ -1,13 +1,13 @@
 {
-    "train_documents": 5219989,
-    "validation_documents": 301831,
-    "train_characters": 25669317680,
-    "validation_characters": 1481143213,
-    "total_characters": 27150460893,
-    "duplicate_docs": 0,
+    "train_documents": 9435693,
+    "validation_documents": 544991,
+    "train_characters": 29795170011,
+    "validation_characters": 1717218346,
+    "total_characters": 31512388357,
+    "duplicate_docs": 19316,
     "short_docs": 0,
-    "raw_docs": 5521820,
-    "val_average_chars_per_doc": 4907,
-    "train_average_chars_per_doc": 4917,
-    "Post de duplication": 5521820
+    "raw_docs": 10000000,
+    "val_average_chars_per_doc": 3150,
+    "train_average_chars_per_doc": 3157,
+    "Post de duplication": 9980684
 }
