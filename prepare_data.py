@@ -13,7 +13,8 @@ import blake3
 SEED = 42
 
 RAW_FILE =[
-    Path("data/raw/books/OpenWebText.txt")
+    Path("data/raw/combined_10B.txt")
+    #Path("data/raw/books/OpenWebText.txt")
     #Path("data/raw/books/tiny_input.txt"),
     #Path("data/raw/books/duplicate_test.txt"),
     #Path("data/raw/books/minhash_benchmark.txt")

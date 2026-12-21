@@ -1,0 +1,29 @@
+{
+    "target_documents": {
+        "fineweb": 7000000,
+        "fineweb_edu": 1000000,
+        "dolma": 2000000
+    },
+    "documents_seen": {
+        "fineweb": 7000390,
+        "fineweb_edu": 1000087,
+        "dolma": 2013546
+    },
+    "documents_written": {
+        "fineweb": 7000000,
+        "fineweb_edu": 1000000,
+        "dolma": 2000000
+    },
+    "characters_written": {
+        "fineweb": 21440910290,
+        "fineweb_edu": 4723194874,
+        "dolma": 5566363471
+    },
+    "total_documents": 10000000,
+    "total_characters": 31730468635,
+    "exhausted_sources": [],
+    "batch_size": 128,
+    "elapsed_seconds": 3542.9275238513947,
+    "average_documents_per_second": 2822.524574008035,
+    "output": "data\\raw\\combined_10B.txt"
+}

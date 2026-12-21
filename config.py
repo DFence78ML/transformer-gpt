@@ -12,8 +12,8 @@ modelconfig = {
 
 
 #TRAINING
-batch_size = 128
-grad_accum = 8
+batch_size = 1
+grad_accum = 32
 epochs = 3
 max_lr = 3e-4
 min_lr = 3e-5
